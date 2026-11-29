@@ -1,6 +1,6 @@
 # English OpenList
 
-A free list of English words, lowercase a to z only, published on Hugging Face and kept up by a nightly run that checks new candidates against a dictionary API.
+A free list of English words, lowercase a to z only, published on Hugging Face and kept up by a nightly run that checks new candidates against a dictionary API. Since November 3, 2026, the API has refused the run every night, so the run has checked no candidates; the last words it added came in on October 30, 2026.
 
 ![Searching the list on its site, opening a word's panel, filtering by the open sources that list each word, opening a run on the daily log's chart, then the charts](docs/media/search-the-list.gif)
 
@@ -8,7 +8,7 @@ A free list of English words, lowercase a to z only, published on Hugging Face a
 
 - **Site:** [english-openlist.pages.dev](https://english-openlist.pages.dev/): search with a panel for every word, the daily log of every nightly run (with an [RSS feed](https://english-openlist.pages.dev/feed.xml)), charts, the rule and record, and downloads.
 - **Dataset:** [ryanjosephkamp/english-openlist](https://huggingface.co/datasets/ryanjosephkamp/english-openlist) on Hugging Face.
-- **Family:** the list is a dated subset of each version of the [CEOL Universe](https://common-english-openlist.pages.dev/), an inventory of candidate English strings. The CEOL's full dataset is not published yet; its site shows its statistics and a sample.
+- **Family:** the list is a dated subset of each version of the [CEOL Universe](https://common-english-openlist.pages.dev/), an inventory of candidate English strings. The CEOL's full dataset is not published yet; its site shows its statistics and a sample. An open subset of it is on Hugging Face as [ryanjosephkamp/ceol-universe-open](https://huggingface.co/datasets/ryanjosephkamp/ceol-universe-open), and the site [composes lists from that subset](https://common-english-openlist.pages.dev/compose/open/).
 
 ## Load it
 
@@ -44,9 +44,9 @@ So the list holds 1-letter words and words longer than 45 letters, on purpose. T
 
 - **The nightly run** (`.github/workflows/daily_update.yml`, at midnight UTC):
    - It downloads the lists and looks for new words: Merriam-Webster's and Wordnik's words of the day, and `manual_additions.txt`.
-   - It checks about 1,000 candidates against the Free Dictionary API and promotes what the dictionary recognizes, and it publishes the lists to Hugging Face.
+   - It checks up to 1,000 candidates against the Free Dictionary API and promotes what the dictionary recognizes, and it publishes the lists to Hugging Face.
    - It never promotes a single letter other than `a` and `i`: a dictionary's entry for a letter names the letter, so a match says nothing about a word.
-   - A lookup that is refused or rate-limited (403 or 429) means the word was not checked that night. It stays a candidate, and nothing records it as rejected. Some nights the API refuses every lookup. Then nothing is checked, nothing is promoted, and the run publishes the lists as they are, with the refused lookups noted on its page.
+   - A lookup that is refused or rate-limited (403 or 429) means the word was not checked that night. It stays a candidate, and nothing records it as rejected. When the API refuses every lookup, as it has every night since November 3, 2026, nothing is checked, nothing is promoted, and the run publishes the lists as they are, with the refused lookups noted on its page.
    - A step that fails stops the run. With `skip_upload`, it is a dry run that publishes nothing.
    - Each run writes a post to [`_posts/`](_posts/), and the site's daily log gives every run a page: the words it added, how they got on, and how the list changed.
 - **Corrections** move a word only through a ledger in [`corrections/`](corrections/): each row names the word, the action, the reason, the method, the source that ruled, and the date. [`corrections/README.md`](corrections/README.md) explains each one. No other process moves a word.
